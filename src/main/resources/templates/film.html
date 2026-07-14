@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MyMovie - Daftar Film</title>
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/film.css}">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <header class="hero-section">
+        <nav class="navbar">
+            <div class="logo">MyMovie</div>
+
+            <div class="nav-links">
+                <a href="/film">Semua Film</a>
+                <a href="/film/trending">Trending</a>
+                <a href="/film/rekomendasi">Rekomendasi</a>
+				<a href="/film/review">Review Film</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <span class="hero-badge">Movie Recommendation App</span>
+            <h1 th:text="${judulHalaman}">Daftar Semua Film</h1>
+            <p>
+                Temukan film favoritmu berdasarkan genre, negara, rating, dan rekomendasi personal.
+            </p>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <div class="message-success" th:if="${success}" th:text="${success}"></div>
+        <div class="message-error" th:if="${error}" th:text="${error}"></div>
+
+		<section class="search-section">
+
+		    <div class="search-card" style="grid-column:1 / -1;">
+
+		        <h3>Filter Film</h3>
+		        <p>Pilih genre, negara, atau keduanya sekaligus.</p>
+
+		        <form action="/film/filter" method="get">
+
+		            <select name="genre">
+		                <option value="">-- Semua Genre --</option>
+
+		                <option th:each="genre : ${genres}"
+		                        th:value="${genre.namaGenre}"
+		                        th:text="${genre.namaGenre}">
+		                </option>
+		            </select>
+
+		            <select name="negara">
+		                <option value="">-- Semua Negara --</option>
+
+		                <option th:each="negara : ${negaras}"
+		                        th:value="${negara.namaNegara}"
+		                        th:text="${negara.namaNegara}">
+		                </option>
+		            </select>
+
+		            <button type="submit">
+		                Cari Film
+		            </button>
+
+		        </form>
+
+		    </div>
+
+		</section>
+
+        <section class="movie-section">
+            <div class="section-header">
+                <div>
+                    <h2 th:text="${judulHalaman}">Daftar Film</h2>
+                    <p>Pilih film yang kamu suka, lalu berikan rating dari 1 sampai 5.</p>
+                </div>
+            </div>
+
+            <div class="empty-state" th:if="${#lists.isEmpty(films)}">
+                <h3>Film tidak ditemukan</h3>
+                <p>Coba cari dengan genre atau negara lain.</p>
+            </div>
+
+            <div class="movie-grid" th:if="${!#lists.isEmpty(films)}">
+
+                <div class="movie-card" th:each="film : ${films}">
+
+					<div class="movie-poster">
+
+					    <img th:src="${film.gambar}"
+					         th:alt="${film.judul}"
+					         class="poster-image">
+
+					    <span class="trending-badge" th:if="${film.trending}">
+					        Trending
+					    </span>
+
+					</div>
+
+                    <div class="movie-info">
+                        <div class="movie-top">
+                            <span class="genre" th:text="${film.genre.namaGenre}">Genre</span>
+                            <span class="rating">
+                                ★ <span th:text="${film.rating}">8.0</span>
+                            </span>
+                        </div>
+
+                        <h3 th:text="${film.judul}">Judul Film</h3>
+
+                        <div class="movie-meta">
+                            <span th:text="${film.tahun}">2024</span>
+                            <span>•</span>
+                            <span th:text="${film.negara.namaNegara}">Negara</span>
+                        </div>
+
+                        <p class="sinopsis" th:text="${film.sinopsis}">
+                            Sinopsis film akan tampil di sini.
+                        </p>
+
+						<form class="rating-form" action="/film/rating" method="post">
+
+						    <input type="hidden"
+						           name="idFilm"
+						           th:value="${film.idFilm}">
+
+						    <input type="number"
+						           name="nilaiRating"
+						           min="1"
+						           max="5"
+						           placeholder="Rating 1-5"
+						           required>
+
+						    <textarea name="komentar"
+						              placeholder="Tulis komentar tentang film ini..."
+						              rows="3"
+						              required>
+						    </textarea>
+
+						    <button type="submit">
+						        Kirim Rating & Komentar
+						    </button>
+
+						</form>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

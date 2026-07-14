@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rekomendasi Film untuk Saya</title>
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/rekomendasi.css}">
+</head>
+<body>
+
+<div class="rekomendasi-page">
+
+    <header class="rekomendasi-hero">
+        <nav class="rekomendasi-navbar">
+            <div class="logo">MyMovie</div>
+
+            <div class="nav-links">
+                <a href="/film">Daftar Film</a>
+                <a href="/film/trending">Trending</a>
+                <a href="/film/rekomendasi">Rekomendasi</a>
+				<a href="/film/review">Review Film</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </nav>
+
+        <div class="hero-text">
+            <span class="hero-badge">Personal Recommendation</span>
+            <h1 th:text="${judulHalaman}">Rekomendasi Film</h1>
+            <p>
+                Film-film ini direkomendasikan berdasarkan rating dan preferensi tontonanmu.
+            </p>
+        </div>
+    </header>
+
+    <main class="rekomendasi-content">
+
+        <div class="empty-state" th:if="${#lists.isEmpty(films)}">
+            <h2>Belum ada rekomendasi</h2>
+            <p>
+                Kamu perlu memberi rating pada beberapa film terlebih dahulu agar sistem bisa memberikan rekomendasi.
+            </p>
+            <a href="/film" class="back-button">Lihat Daftar Film</a>
+        </div>
+
+        <section class="movie-section" th:if="${!#lists.isEmpty(films)}">
+            <div class="movie-grid">
+
+                <div class="movie-card" th:each="film : ${films}">
+
+					<div class="movie-poster">
+
+						<img th:src="${film.gambar}"
+						 th:alt="${film.judul}"
+						 class="poster-image">
+
+						<span class="trending-badge" th:if="${film.trending}">
+						Trending
+						</span>
+					 </div>
+
+                    <div class="movie-info">
+
+                        <div class="movie-top">
+                            <span class="genre" th:text="${film.genre.namaGenre}">Genre</span>
+                            <span class="rating">
+                                ★ <span th:text="${film.rating}">8.0</span>
+                            </span>
+                        </div>
+
+                        <h3 th:text="${film.judul}">Judul Film</h3>
+
+                        <div class="movie-meta">
+                            <span th:text="${film.tahun}">2024</span>
+                            <span>•</span>
+                            <span th:text="${film.negara.namaNegara}">Negara</span>
+                        </div>
+
+                        <p class="sinopsis" th:text="${film.sinopsis}">
+                            Sinopsis film akan tampil di sini.
+                        </p>
+				
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

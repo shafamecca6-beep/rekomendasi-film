@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Review Film</title>
+
+
+
+<link rel="stylesheet" th:href="@{/css/global.css}">
+
+<link rel="stylesheet" th:href="@{/css/review.css}">
+
+</head>
+
+
+
+<body>
+
+	<div class="rekomendasi-page">
+
+
+
+	    <header class="rekomendasi-hero">
+
+	        <nav class="rekomendasi-navbar">
+
+	            <div class="logo">MyMovie</div>
+
+
+
+	            <div class="nav-links">
+
+	                <a href="/film">Daftar Film</a>
+
+	                <a href="/film/trending">Trending</a>
+
+	                <a href="/film/rekomendasi">Rekomendasi</a>
+
+					<a href="/film/review">Review Film</a>
+
+	                <a href="/logout" class="logout-btn">Logout</a>
+
+	            </div>
+
+	        </nav>
+
+
+
+	        <div class="hero-text">
+
+	            <span class="hero-badge">Review Para User</span>
+
+	            <h1 th:text="${judulHalaman}">Review Film</h1>
+
+	            <p>
+
+	                Hasil review film-film yang semua user tonton
+
+	            </p>
+
+	        </div>
+
+	    </header>
+
+
+
+<div class="container">
+
+
+
+    <h1>Review Film Pengguna</h1>
+
+
+
+	<div th:each="film : ${films}" class="film-review-card">
+
+	    <div class="film-header">
+
+	        <img th:src="${film.gambar}"
+	             th:alt="${film.judul}"
+	             class="film-poster">
+
+	        <div class="film-content">
+
+	            <h2 th:text="${film.judul}"></h2>
+
+	            <div th:each="rating : ${film.ratings}"
+	                 class="review-item">
+
+	                <div class="review-top">
+	                    <b th:text="${rating.user.username}"></b>
+	                    ⭐ <span th:text="${rating.nilaiRating}"></span>/5
+	                </div>
+
+	                <p th:text="${rating.komentar}"></p>
+
+	            </div>
+
+	        </div>
+
+	    </div>
+
+	</div>
+</body>

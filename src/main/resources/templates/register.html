@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - MyMovie</title>
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <h1>Register</h1>
+            <p>Buat akun baru untuk mulai mendapatkan rekomendasi film.</p>
+        </div>
+
+        <div class="message-error" th:if="${error}" th:text="${error}"></div>
+
+        <form action="/register" method="post" class="auth-form">
+            <div class="form-group">
+                <label>Username Baru</label>
+                <input type="text" name="username" placeholder="Buat username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password Baru</label>
+                <input type="password" name="password" placeholder="Buat password" required>
+            </div>
+
+            <button type="submit" class="auth-button">Register</button>
+        </form>
+
+        <p class="auth-footer">
+            Sudah punya akun?
+            <a href="/login">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

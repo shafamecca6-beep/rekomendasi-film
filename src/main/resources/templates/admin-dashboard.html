@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - MyMovie</title>
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>MyMovie</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#film">Kelola Film</a>
+            <a href="#user">Kelola User</a>
+            <a href="#ulasan">Kelola Ulasan</a>
+            <a href="/film">Lihat Website</a>
+            <a href="/logout" class="logout-link">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-header" id="dashboard">
+            <div>
+                <h1>Dashboard Admin</h1>
+                <p>
+                    Selamat datang,
+                    <b th:text="${username}">Admin</b>
+                </p>
+            </div>
+
+            <a href="/logout" class="header-logout">Logout</a>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Film</span>
+                <h2 th:text="${totalFilm}">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Total User</span>
+                <h2 th:text="${totalUser}">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Total Rating</span>
+                <h2 th:text="${totalRating}">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Film Trending</span>
+                <h2 th:text="${totalTrending}">0</h2>
+            </div>
+        </section>
+
+        <section class="admin-section" id="film">
+            <div class="section-title">
+                <div>
+                    <h2>Kelola Film</h2>
+                    <p>Tambah, edit, dan hapus data film.</p>
+                </div>
+
+                <a href="/admin/film/tambah" class="add-button">+ Tambah Film</a>
+            </div>
+
+            <div class="table-card">
+                <table>
+					<thead>
+					<tr>
+					    <th>ID</th>
+					    <th>Poster</th>
+					    <th>Judul</th>
+					    <th>Genre</th>
+					    <th>Tahun</th>
+					    <th>Rating</th>
+					    <th>Negara</th>
+					    <th>Trending</th>
+					    <th>Aksi</th>
+					</tr>
+					</thead>
+
+                    <tbody>
+                    <tr th:each="film : ${films}">
+                        <td th:text="${film.idFilm}">1</td>
+						<td>
+						    <img th:src="${film.gambar}"
+						         alt="Poster"
+						         class="poster-admin">
+						</td>
+                        <td th:text="${film.judul}">Judul Film</td>
+                        <td th:text="${film.genre.namaGenre}">Genre</td>
+                        <td th:text="${film.tahun}">2024</td>
+                        <td th:text="${film.rating}">8.0</td>
+                        <td th:text="${film.negara.namaNegara}">Negara</td>
+                        <td>
+                            <span th:if="${film.trending}" class="badge success">Trending</span>
+                            <span th:if="${!film.trending}" class="badge normal">Biasa</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/admin/film/edit/{id}(id=${film.idFilm})}" class="btn-edit">Edit</a>
+                                <a th:href="@{/admin/film/hapus/{id}(id=${film.idFilm})}"
+                                   class="btn-delete"
+                                   onclick="return confirm('Yakin ingin menghapus film ini?')">
+                                    Hapus
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(films)}">
+                        <td colspan="8" class="empty-table">Belum ada data film.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-section" id="user">
+            <div class="section-title">
+                <div>
+                    <h2>Kelola User</h2>
+                    <p>Lihat dan hapus akun user yang terdaftar.</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID User</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Aksi</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.idUser}">1</td>
+                        <td th:text="${user.username}">username</td>
+                        <td>
+                            <span class="badge normal" th:text="${user.role != null ? user.role : 'USER'}">USER</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/admin/user/hapus/{id}(id=${user.idUser})}"
+                                   class="btn-delete"
+                                   onclick="return confirm('Yakin ingin menghapus user ini?')">
+                                    Hapus
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(users)}">
+                        <td colspan="4" class="empty-table">Belum ada data user.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-section" id="ulasan">
+            <div class="section-title">
+                <div>
+                    <h2>Kelola Review</h2>
+                    <p>Lihat dan hapus rating film dari user.</p>
+                </div>
+            </div>
+
+			<div class="table-card">
+			    <table>
+
+			        <thead>
+			        <tr>
+						<th>ID Rating</th>
+						<th>Poster</th>
+						<th>User</th>
+						<th>Film</th>
+						<th>Nilai Rating</th>
+						<th>Komentar</th>
+						<th>Aksi</th>
+			        </tr>
+			        </thead>
+
+			        <tbody>
+
+						<tr th:each="rating : ${ratings}">
+
+						    <td th:text="${rating.idRating}"></td>
+
+						    <td>
+						        <img th:src="${rating.film.gambar}"
+						             alt="Poster"
+						             class="poster-admin">
+						    </td>
+
+						    <td th:text="${rating.user.username}"></td>
+
+						    <td th:text="${rating.film.judul}"></td>
+
+						    <td>
+						        ★ <span th:text="${rating.nilaiRating}"></span>
+						    </td>
+
+						    <td th:text="${rating.komentar}"></td>
+
+						    <td>
+						        <a th:href="@{/admin/rating/hapus/{id}(id=${rating.idRating})}"
+						           class="btn-delete"
+						           onclick="return confirm('Yakin ingin menghapus rating ini?')">
+						            Hapus
+						        </a>
+						    </td>
+
+						</tr>
+
+			        </tbody>
+
+			    </table>
+			</div>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
